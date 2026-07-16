@@ -37,6 +37,38 @@ quantSkills:
   - skill-x-trader-builder
 ---
 
+```json qsh-form
+{
+  "version": 1,
+  "task": {
+    "placeholder": "请提供 Serenity 公开帖子、导出数据、线程链接或整理笔记，并说明研究目标",
+    "required": true
+  },
+  "fields": [
+    {
+      "key": "mode",
+      "label": "处理阶段",
+      "type": "select",
+      "default": "full",
+      "options": [
+        { "value": "full", "label": "完整研究流程" },
+        { "value": "extract", "label": "提取信号" },
+        { "value": "clean", "label": "清洗与复核" },
+        { "value": "evaluate", "label": "评估公开观点" },
+        { "value": "report", "label": "生成研究模型" }
+      ]
+    },
+    {
+      "key": "focus",
+      "label": "研究重点",
+      "type": "text",
+      "placeholder": "例如：AI、半导体供应链、特定股票或瓶颈主题"
+    }
+  ],
+  "prompt_template": "{{#task}}任务与材料：\n{{task}}\n\n{{/task}}{{#attachments}}用户上传的材料（已放入工作区）：\n{{attachments}}\n\n{{/attachments}}按 {{mode}} 阶段处理 Serenity 的公开材料{{#focus}}，重点研究 {{focus}}{{/focus}}；将帖子拆解为最小可用信号单元，区分事实与推断、主动论点与引用或回顾内容，保留失败、修正和中性样本，在价格数据可用时评估多周期后续表现，并披露资料边界与未经验证的收益主张，输出中文报告。"
+}
+```
+
 # Serenity Research Model
 
 Use this skill to turn Serenity public materials into a reproducible research model. The goal is not to verify private profits or copy trades; the goal is to reverse-engineer observable reasoning patterns from public posts and test how those public signals behaved afterward.
